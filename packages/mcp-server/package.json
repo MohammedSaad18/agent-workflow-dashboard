@@ -6,7 +6,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "agent-dash-mcp": "dist/index.js"
+    "agent-dash-mcp": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc -b",

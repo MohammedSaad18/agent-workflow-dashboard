@@ -1,53 +1,70 @@
 {
-  "name": "@agent-dash/extension",
+  "name": "agent-workflow-dashboard",
   "version": "0.1.0",
-  "private": true,
   "displayName": "Agent Workflow Dashboard",
-  "description": "Monitor agent workflows as live DAGs inside VS Code",
-  "publisher": "agent-dash",
+  "description": "Monitor agent workflows as live DAGs — powered by MCP. Agents report tasks via MCP tools and you watch them unfold in real-time.",
+  "publisher": "MohammedSaad18",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MohammedSaad18/agent-workflow-dashboard"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Visualization", "Other"],
-  "activationEvents": [],
+  "categories": ["Visualization", "Machine Learning", "Other"],
+  "keywords": ["agent", "workflow", "dashboard", "DAG", "MCP", "monitoring", "AI"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "agentDash.openDashboard",
-        "title": "Agent Dashboard: Open Workflow Monitor"
+        "title": "Agent Dashboard: Open Workflow Monitor",
+        "icon": "$(pulse)"
       },
       {
-        "command": "agentDash.startMcpServer",
-        "title": "Agent Dashboard: Start MCP Server"
+        "command": "agentDash.copyMcpConfig",
+        "title": "Agent Dashboard: Copy MCP Server Config"
+      },
+      {
+        "command": "agentDash.showMcpPath",
+        "title": "Agent Dashboard: Show MCP Server Path"
       }
-    ],
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "agent-dash",
-          "title": "Agent Dashboard",
-          "icon": "resources/icon.svg"
-        }
-      ]
-    }
+    ]
   },
   "scripts": {
     "build": "node build.mjs",
+    "build:watch": "node build.mjs --watch",
     "clean": "rimraf dist *.tsbuildinfo",
     "typecheck": "tsc --noEmit",
     "package": "vsce package --no-dependencies"
   },
-  "dependencies": {
-    "@agent-dash/core": "workspace:*",
-    "@agent-dash/storage": "workspace:*",
-    "@agent-dash/mcp-server": "workspace:*"
-  },
+  "dependencies": {},
   "devDependencies": {
     "typescript": "^5.4.0",
     "rimraf": "^5.0.0",
     "@types/vscode": "^1.85.0",
     "@types/node": "^20.0.0",
-    "esbuild": "^0.21.0"
+    "esbuild": "^0.21.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@xyflow/react": "^12.6.0",
+    "zustand": "^4.5.0",
+    "lucide-react": "^0.400.0",
+    "clsx": "^2.0.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "@agent-dash/core": "workspace:*",
+    "@agent-dash/storage": "workspace:*",
+    "@agent-dash/mcp-server": "workspace:*",
+    "@agent-dash/ui": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.23.0"
   }
 }

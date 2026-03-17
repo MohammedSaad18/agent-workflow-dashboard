@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+webview/**
+node_modules/**
+*.tsbuildinfo
+build.mjs
+tsconfig.json
+tailwind.config.cjs
+.gitignore
+**/*.map

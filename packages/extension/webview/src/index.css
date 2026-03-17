@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Styles ───────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --color-accent: 99 102 241;
+    --color-accent-glow: rgba(99, 102, 241, 0.15);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-surface-0 text-txt-primary font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #root {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-4 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-2/80 backdrop-blur-sm border border-border rounded-xl shadow-card;
+  }
+  .glass-card:hover {
+    @apply border-border-hover shadow-card-hover;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .glow-ring {
+    @apply ring-2 ring-accent/30 shadow-glow;
+  }
+}
+
+/* ─── React Flow Overrides ────────────────────────────────── */
+
+.react-flow__background {
+  background-color: #0a0a0f !important;
+}
+
+.react-flow__minimap {
+  @apply bg-surface-2 border border-border rounded-xl overflow-hidden;
+}
+
+.react-flow__controls {
+  @apply bg-surface-2 border border-border rounded-xl overflow-hidden shadow-card;
+}
+
+.react-flow__controls-button {
+  @apply bg-surface-2 border-border text-txt-secondary fill-txt-secondary;
+}
+.react-flow__controls-button:hover {
+  @apply bg-surface-3 text-txt-primary fill-txt-primary;
+}
+
+.react-flow__edge-path {
+  stroke: #334155;
+  stroke-width: 2;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: #6366f1;
+  stroke-dasharray: 5;
+  animation: dash 0.5s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+}
+
+.node-running {
+  animation: node-pulse 2s ease-in-out infinite;
+}

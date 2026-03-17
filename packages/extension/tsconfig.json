@@ -4,9 +4,12 @@
     "outDir": "dist",
     "rootDir": "src",
     "module": "CommonJS",
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "skipLibCheck": true
   },
-  "include": ["src"],
+  "include": ["src", "webview/src"],
   "references": [
     { "path": "../core" },
     { "path": "../storage" },

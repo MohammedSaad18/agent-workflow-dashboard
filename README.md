@@ -85,9 +85,36 @@ Open the URL printed in the terminal (default: `http://localhost:5173`). The app
 
 ### Run the VS Code Extension
 
+**Option A: Install the .vsix** (recommended)
+
+```bash
+# Build the extension
+cd packages/extension
+node build.mjs
+
+# Package it
+npx @vscode/vsce package --no-dependencies --allow-missing-repository
+
+# Install in VS Code
+code --install-extension agent-workflow-dashboard-0.1.0.vsix
+```
+
+**Option B: Development mode**
+
 1. Open this repo in VS Code
 2. Press `F5` to launch the Extension Development Host
 3. Run command: **Agent Dashboard: Open Dashboard**
+
+### Connect an Agent via MCP
+
+Once the extension is installed:
+
+1. Run command: **Agent Dashboard: Copy MCP Server Config**
+2. Paste the config into your agent's MCP settings (e.g., `mcp.json`, Claude Desktop config, etc.)
+3. The agent can now call MCP tools to report its workflow
+4. Open the dashboard with: **Agent Dashboard: Open Workflow Monitor**
+
+The dashboard auto-refreshes when the MCP server writes new data to `~/.agent-dash/`.
 
 ---
 
@@ -123,18 +150,24 @@ The MCP server exposes tools that any agent can call to report its workflow:
 
 ### Connect an Agent
 
-Add to your MCP client config:
+The easiest way: install the VS Code extension, then run **Agent Dashboard: Copy MCP Server Config**. This gives you the correct config with the bundled server path.
+
+Or manually add to your MCP client config:
 
 ```json
 {
   "mcpServers": {
     "agent-dashboard": {
       "command": "node",
-      "args": ["./packages/mcp-server/dist/index.js"]
+      "args": ["<extension-path>/dist/mcp-server.js"]
     }
   }
 }
 ```
+
+> **Tip:** Run **Agent Dashboard: Show MCP Server Path** to get the exact path.
+
+The MCP server stores data in `~/.agent-dash/` by default. Override with the `AGENT_DASH_DIR` environment variable.
 
 Then from your agent, call the tools:
 
