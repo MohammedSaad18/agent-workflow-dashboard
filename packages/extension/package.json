@@ -1,0 +1,53 @@
+{
+  "name": "@agent-dash/extension",
+  "version": "0.1.0",
+  "private": true,
+  "displayName": "Agent Workflow Dashboard",
+  "description": "Monitor agent workflows as live DAGs inside VS Code",
+  "publisher": "agent-dash",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentDash.openDashboard",
+        "title": "Agent Dashboard: Open Workflow Monitor"
+      },
+      {
+        "command": "agentDash.startMcpServer",
+        "title": "Agent Dashboard: Start MCP Server"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agent-dash",
+          "title": "Agent Dashboard",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "clean": "rimraf dist *.tsbuildinfo",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@agent-dash/core": "workspace:*",
+    "@agent-dash/storage": "workspace:*",
+    "@agent-dash/mcp-server": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "rimraf": "^5.0.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.21.0"
+  }
+}

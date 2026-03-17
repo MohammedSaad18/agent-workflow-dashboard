@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.vsix
+.vscode-test/
+out/
+.turbo/
+*.tsbuildinfo
+.playwright-mcp/
+package-lock.json

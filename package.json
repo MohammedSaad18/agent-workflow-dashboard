@@ -1,0 +1,27 @@
+{
+  "name": "agent-workflow-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitor agent workflows as live DAGs — VS Code extension + browser app, powered by MCP",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:core": "pnpm --filter @agent-dash/core build",
+    "build:mcp": "pnpm --filter @agent-dash/mcp-server build",
+    "build:storage": "pnpm --filter @agent-dash/storage build",
+    "build:ui": "pnpm --filter @agent-dash/ui build",
+    "build:extension": "pnpm --filter @agent-dash/extension build",
+    "build:web": "pnpm --filter @agent-dash/web build",
+    "dev:web": "pnpm --filter @agent-dash/web dev",
+    "dev:ui": "pnpm --filter @agent-dash/ui dev",
+    "clean": "pnpm -r clean",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=8"
+  }
+}
